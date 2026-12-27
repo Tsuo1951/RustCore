@@ -12,7 +12,6 @@ public final class RustCore {
     private static final boolean NATIVE_AVAILABLE = NativeLoader.load();
 
     public RustCore() {
-        MinecraftForge.EVENT_BUS.addListener(NoiseBenchmark::register);
         if (NATIVE_AVAILABLE) {
             LOGGER.info("RustCore: biblioteca nativa carregada");
         } else {
