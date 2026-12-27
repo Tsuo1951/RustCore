@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.tsuo1951.rustium.mixin",
+  "package": "com.tsuo1951.rustcore.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "rustium.refmap.json",
   "mixins": [],
