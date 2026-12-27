@@ -130,7 +130,6 @@ renamer.mappings.from minecraft.dependency.toSrgFile
 // If you are choosing to use mixins, you must give Renamer the additional information for it to handle the refmaps.
 renamer.enableMixinRefmaps {
     config "${mod_id}.mixins.json"
-    refMap "${mod_id}.refmap.json"
 }
 
 // Creates a task named 'renameJar'
