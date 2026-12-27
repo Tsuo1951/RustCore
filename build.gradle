@@ -103,7 +103,7 @@ tasks.named('jar', Jar) {
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors
         ])
-        //attributes['MixinConfigs'] = "${mod_id}.mixins.json"
+        attributes['MixinConfigs'] = "${mod_id}.mixins.json"
     }
     // This artifact will not be renamed. While this will not launch in production
     // the artifact may be helpful for other developers if your mod is used as a library.
@@ -119,10 +119,10 @@ tasks.named('jar', Jar) {
 renamer.mappings.from minecraft.dependency.toSrgFile
 
 // If you are choosing to use mixins, you must give Renamer the additional information for it to handle the refmaps.
-//renamer.enableMixinRefmaps {
-//    config "${mod_id}.mixins.json"
-//    refMap "${mod_id}.refmap.json"
-//}
+renamer.enableMixinRefmaps {
+    config "${mod_id}.mixins.json"
+    refMap "${mod_id}.refmap.json"
+}
 
 // Creates a task named 'renameJar'
 renamer.classes(tasks.named('jar', Jar)) {
@@ -139,21 +139,7 @@ renamer.classes(tasks.named('jar', Jar)) {
     // The mixin AP does not include all annotated entries, instead containing some in the augmented mappings.
     // So, if you are using mixins or have dependencies which use them, uncomment the below line to tell renamer
     // that the generated mappings are available. See the MDKExample for more details.
-    // mappings renamer.mixin.generatedMappings
-}
-
-// Example configuration to allow publishing using the maven-publish plugin
-// We recommend publishing all of your artifacts to publicly accessible maven so that others can easily consume them as dependencies
-publishing {
-    repositories {
-        // Publishing to a local folder makes it easy to see exactly what you would publish to a real server
-        maven { url = layout.projectDirectory.dir('repo').asFile.toURI() }
-    }
-
-    publications.register('mavenJava', MavenPublication) {
-        from components.java // Publish the normal jar
-        artifact renameJar // Publish the renamed jar in addition
-    }
+    mappings renamer.mixin.generatedMappings
 }
 
 tasks.withType(JavaCompile).configureEach {
